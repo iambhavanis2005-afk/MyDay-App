@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyDay - Daily Life Assistant</title>
+
+    <link rel="icon" type="image/png" href="images/myday-logo.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <header>
+    <img src="images/myday-logo.png" alt="MyDay Logo" class="app-logo">
+</header>
+
+    <nav>
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('todo')">To-Do</button>
+        <button onclick="showSection('study')">Study</button>
+        <button onclick="showSection('expense')">Expenses</button>
+        <button onclick="showSection('reminders')">Reminders</button>
+        <button onclick="showSection('habits')">Habits</button>
+        <button onclick="showSection('calendar')">Calendar</button>
+        <button onclick="showSection('diary')">My Diary 📔</button>
+        <button onclick="toggleTheme()" id="themeButton">🌙 Dark Mode</button>
+    </nav>
+
+    <main>
+        
+<section id="home" class="section">
+
+    <div class="dashboard-welcome">
+        <h2 id="welcomeName">Welcome to MyDay! 💜</h2>
+        <p>Make today productive, one step at a time.</p>
+        <h3 id="todayDate"></h3>
+    </div>
+
+    <h3 class="dashboard-heading">Your Daily Overview ✨</h3>
+
+    <div class="dashboard-stats">
+
+<div class="progress-box">
+    <h3>Today's Progress 🌷</h3>
+    <p id="progressText">0% Completed</p>
+    <div class="progress-track">
+        <div id="progressBar"></div>
+    </div>
+</div>
+
+        <div class="stat-card">
+            <span>📝</span>
+            <h3>Total Tasks</h3>
+            <h2 id="totalTasks">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>📚</span>
+            <h3>Study Plans</h3>
+            <h2 id="totalStudies">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>🔔</span>
+            <h3>Reminders</h3>
+            <h2 id="totalReminders">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>🎯</span>
+            <h3>My Habits</h3>
+            <div class="stat-card">
+    <span>💳</span>
+    <h3>Total Transactions</h3>
+    <h2 id="expenseCount">0</h2>
+</div>
+
+<div class="stat-card">
+    <span>💰</span>
+    <h3>Total Money Spent</h3>
+    <h2 id="expenseAmountTotal">₹0</h2>
+</div>
+            <h2 id="totalHabits">0</h2>
+        </div>
+
+    </div>
+
+    <h3 class="dashboard-heading">Explore MyDay 🌷</h3>
+
+    
+<div class="cards">
+    <div class="card" onclick="showSection('todo')">
+        📝<h3>To-Do List</h3>
+        <p>Manage your daily tasks</p>
+    </div>
+
+    <div class="card" onclick="showSection('study')">
+        📚<h3>Study Planner</h3>
+        <p>Plan your studies</p>
+    </div>
+
+    <div class="card" onclick="showSection('expense')">
+        💰<h3>Expense Tracker</h3>
+        <p>Track your expenses</p>
+    </div>
+
+    <div class="card" onclick="showSection('reminders')">
+        ⏰<h3>Reminders</h3>
+        <p>Never miss important things</p>
+    </div>
+
+    <div class="card" onclick="showSection('habits')">
+        🎯<h3>Habit Tracker</h3>
+        <p>Build good habits</p>
+    </div>
+
+    <div class="card" onclick="showSection('calendar')">
+        📅<h3>Calendar</h3>
+        <p>Organise your schedule</p>
+    </div>
+
+    <div class="card" onclick="showSection('diary')">
+        📔<h3>My Diary</h3>
+        <p>Save your memories</p>
+    </div>
+</div>
+
+
+</section>
+
+
+        <section id="todo" class="section hidden">
+            <h2>My To-Do List 📝</h2>
+            <input id="taskInput" placeholder="Enter a task">
+            <button onclick="addTask()">Add Task</button>
+            <ul id="taskList"></ul>
+        </section>
+
+        <section id="study" class="section hidden">
+            <h2>Study Planner 📚</h2>
+            <input id="subjectInput" placeholder="Enter subject">
+            <input id="studyTime" type="time">
+            <button onclick="addStudy()">Add Study Plan</button>
+            <ul id="studyList"></ul>
+        </section>
+
+        <section id="expense" class="section hidden">
+            <h2>Expense Tracker 💰</h2>
+            <input id="expenseName" placeholder="Expense name">
+            <input id="expenseAmount" type="number" placeholder="Amount">
+            <button onclick="addExpense()">Add Expense</button>
+            <h3>Total: ₹<span id="totalExpense">0</span></h3>
+            <ul id="expenseList"></ul>
+        </section>
+
+        <section id="reminders" class="section hidden">
+            <h2>My Reminders ⏰</h2>
+            <input id="reminderInput" placeholder="Reminder name">
+            <input id="reminderDate" type="datetime-local">
+            <button onclick="addReminder()">Add Reminder</button>
+            <ul id="reminderList"></ul>
+        </section>
+
+        <section id="habits" class="section hidden">
+            <h2>Habit Tracker 🎯</h2>
+            <input id="habitInput" placeholder="Enter a habit">
+            <button onclick="addHabit()">Add Habit</button>
+            <ul id="habitList"></ul>
+        </section>
+
+        <section id="calendar" class="section hidden">
+    <h2>My Calendar 📅</h2>
+
+    <input type="date" id="calendarDate">
+
+    <p id="calendarMessage" onclick="openCalendarPlan()"
+       style="cursor:pointer; color:#6c5ce7;">
+        Select a date to plan your day.
+    </p>
+
+    <div id="calendarPlanBox" class="hidden">
+        <h3 id="selectedPlanDate"></h3>
+
+        <textarea id="calendarPlanInput"
+            placeholder="What do you want to do on this day?"
+            rows="5"></textarea>
+
+        <button onclick="saveCalendarPlan()">Save Plan 💜</button>
+        <button onclick="deleteCalendarPlan()">Delete Plan 🗑️</button>
+    </div>
+
+    <div id="savedCalendarPlan"></div>
+</section>
+
+<section id="diary" class="section hidden">
+    <div class="diary-header">
+        <h2>My Little Diary 🌷</h2>
+        <p>A little space for my thoughts and memories.</p>
+    </div>
+
+    <div class="diary-paper">
+
+        <h3>Dear Diary... 💌</h3>
+
+        <label for="diaryDate">Today's Date</label>
+        <input type="date" id="diaryDate">
+
+        <label for="diaryMood">How are you feeling?</label>
+        <select id="diaryMood">
+            <option value="😊 Happy">😊 Happy</option>
+            <option value="🥰 Loved">🥰 Loved</option>
+            <option value="😔 Sad">😔 Sad</option>
+            <option value="😌 Calm">😌 Calm</option>
+            <option value="🤩 Excited">🤩 Excited</option>
+            <option value="😴 Tired">😴 Tired</option>
+        </select>
+
+        <label for="diaryTitle">Give your day a title</label>
+        <input type="text" id="diaryTitle"
+            placeholder="A beautiful day...">
+
+        <label for="diaryText">Write your thoughts...</label>
+
+<label for="diaryPhoto">Add a memory photo 📸</label>
+<input type="file" id="diaryPhoto" accept="image/*">
+
+<div id="diaryPhotoPreview"></div>
+
+        <textarea id="diaryText"
+            placeholder="Dear Diary, today I want to share..."
+            rows="8"></textarea>
+
+        <button onclick="saveDiary()">Save My Memory 💗</button>
+
+    </div>
+
+    <h3>My Memories 🌸</h3>
+    <p class="scrapbook-note">
+    ✨ Little moments, precious memories, forever mine 💗
+</p>
+    <input type="text" id="diarySearch"
+        placeholder="Search your memories..."
+        oninput="renderDiaries()">
+    <div id="diaryEntries"></div>
+</section>
+
+    </main>
+
+    <footer>
+        <p>Made with ❤️ | MyDay Daily Life Assistant</p>
+    </footer>
+
+    <script type="module" src="bundle.js"></script>
+</body>
+</html>

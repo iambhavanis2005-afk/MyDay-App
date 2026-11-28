@@ -1,0 +1,764 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f4fb;
+    color: #26334a;
+}
+
+header {
+    background: linear-gradient(135deg, #263b63, #627fbd);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+button {
+    background: #526fa9;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #263b63;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #edf1fa;
+    padding: 30px 10px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 28px;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+input {
+    padding: 12px;
+    margin: 7px 4px 12px 0;
+    border: 1px solid #ccd3e0;
+    border-radius: 7px;
+    max-width: 100%;
+}
+
+ul {
+    margin-top: 15px;
+    padding-left: 25px;
+}
+
+li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #65718a;
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        margin: 15px auto;
+    }
+}
+
+/* MY DIARY - SCRAPBOOK DESIGN */
+
+.diary-header {
+    text-align: center;
+    padding: 20px;
+    background: #fce8f0;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.diary-header h2 {
+    color: #a34d77;
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.diary-header p {
+    color: #8d6478;
+    margin-top: 8px;
+}
+
+.diary-paper {
+    background: #fffaf0;
+    border: 2px dashed #e7b6c9;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 4px 5px 12px #00000012;
+}
+
+.diary-paper h3 {
+    color: #a34d77;
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+}
+
+.diary-paper label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #80536b;
+    font-weight: bold;
+}
+
+.diary-paper input,
+.diary-paper select,
+.diary-paper textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e6c4d2;
+    border-radius: 9px;
+    background: #ffffff;
+    font-size: 15px;
+}
+
+.diary-paper textarea {
+    resize: vertical;
+    line-height: 1.8;
+    min-height: 160px;
+}
+
+.diary-paper button {
+    background: #c66f98;
+    margin-top: 15px;
+    padding: 13px 20px;
+}
+
+.diary-paper button:hover {
+    background: #a34d77;
+}
+
+#diaryEntries {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    #diaryEntries {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MYDAY - AESTHETIC SCRAPBOOK */
+
+#diaryEntries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 15px 5px;
+}
+
+#diaryEntries > div {
+    position: relative;
+    background: linear-gradient(145deg, #fff9f0, #ffeaf2) !important;
+    border: 2px solid #f0c5d6 !important;
+    border-radius: 5px 18px 8px 18px !important;
+    padding: 25px !important;
+    box-shadow: 4px 6px 15px #b87c9630;
+    transform: rotate(-1deg);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow-wrap: anywhere;
+}
+
+#diaryEntries > div:nth-child(even) {
+    background: linear-gradient(145deg, #f4edff, #fff5fa) !important;
+    transform: rotate(1deg);
+}
+
+#diaryEntries > div:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 5px 10px 20px #b87c9640;
+}
+
+#diaryEntries h3 {
+    font-family: Georgia, serif;
+    color: #a34d77;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+#diaryEntries p {
+    color: #76566a;
+    line-height: 1.7;
+}
+
+#diaryEntries button {
+    margin-top: 10px;
+    background: #c66f98;
+    padding: 9px 13px;
+    font-size: 13px;
+}
+
+#diaryEntries button:hover {
+    background: #98466f;
+}
+
+#diaryEntries > div::before {
+    content: "🌸";
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 22px;
+}
+
+#diaryEntries > div::after {
+    content: "♡";
+    position: absolute;
+    bottom: 5px;
+    right: 12px;
+    color: #d889aa;
+    font-size: 24px;
+}
+
+@media (max-width: 600px) {
+    #diaryEntries {
+        grid-template-columns: 1fr;
+    }
+}
+
+.scrapbook-note {
+    text-align: center;
+    color: #b5688d;
+    font-family: Georgia, serif;
+    font-style: italic;
+    padding: 12px;
+    background: #fff0f5;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+.diary-paper {
+    background-image:
+        repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            #f5dce6 32px
+        );
+}
+
+.diary-paper textarea {
+    background: #fffdf9;
+    font-family: Georgia, serif;
+}
+
+/* =================================
+   MYDAY - PROFESSIONAL LIGHT THEME
+================================= */
+
+:root {
+    --primary: #8064c9;
+    --primary-dark: #6546ae;
+    --pink: #f5d9e8;
+    --lavender: #eee8ff;
+    --background: #f8f6ff;
+    --white: #ffffff;
+    --text: #302b45;
+}
+
+/* Main background */
+
+body {
+    background: linear-gradient(135deg, #f8f6ff, #fff1f7);
+    color: var(--text);
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(120deg, #8064c9, #b17acb, #dc91b7);
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px #8064c930;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 3px 12px #8064c915;
+}
+
+nav button {
+    background: linear-gradient(135deg, #8064c9, #a17bd4);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+nav button:hover {
+    background: #6546ae;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px #8064c940;
+}
+
+/* Navigation icons */
+
+nav button:nth-child(1)::before { content: "⌂ "; }
+nav button:nth-child(2)::before { content: "✓ "; }
+nav button:nth-child(3)::before { content: "📚 "; }
+nav button:nth-child(4)::before { content: "💰 "; }
+nav button:nth-child(5)::before { content: "🔔 "; }
+nav button:nth-child(6)::before { content: "🌱 "; }
+nav button:nth-child(7)::before { content: "📅 "; }
+nav button:nth-child(8)::before { content: "📔 "; }
+
+/* Main sections */
+
+.section {
+    background: rgba(255,255,255,0.92);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px auto;
+    box-shadow: 0 8px 25px #8064c915;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    filter: brightness(1.06);
+}
+
+/* Inputs */
+
+input, textarea, select {
+    border-radius: 10px;
+    border: 1px solid #ded3f2;
+    padding: 11px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #9475d1;
+    box-shadow: 0 0 0 3px #9475d125;
+}
+
+/* Smooth animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile navigation */
+
+@media (max-width: 600px) {
+
+    nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 12px;
+        gap: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    nav button {
+        flex: 0 0 auto;
+        font-size: 13px;
+        padding: 11px 13px;
+    }
+
+    .section {
+        margin: 12px;
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    header {
+        padding: 22px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+@media (max-width: 600px) {
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    padding: 10px;
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  nav button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border-radius: 20px;
+    padding: 10px 16px;
+  }
+
+  .section {
+    padding: 15px;
+    margin: 12px;
+  }
+}
+
+.dashboard-welcome {
+    background: linear-gradient(120deg, #8064c9, #d18bbd);
+    color: white;
+    padding: 28px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(128, 100, 201, 0.2);
+}
+
+.dashboard-welcome h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome p {
+    font-size: 15px;
+}
+
+#todayDate {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.dashboard-heading {
+    color: #6546ae;
+    margin: 25px 0 15px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(80, 60, 120, 0.08);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card span {
+    font-size: 28px;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #777;
+}
+
+.stat-card h2 {
+    color: #8064c9;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-welcome {
+        padding: 20px;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 21px;
+    }
+}
+.progress-box {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(80,60,120,0.08);
+}
+
+.progress-box h3 {
+    color: #6546ae;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #eee8ff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #8064c9, #dc91b7);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+.card {
+    background: linear-gradient(145deg, #ffffff, #f4efff);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(100, 70, 160, 0.10);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(100, 70, 160, 0.18);
+}
+
+.card h3 {
+    color: #6546ae;
+    margin: 12px 0 8px;
+}
+
+.card p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* CALENDAR PLAN DESIGN */
+
+#calendarPlanBox {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f3e8ff, #e8eaff);
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.12);
+}
+
+#selectedPlanDate {
+    color: #6c5ce7;
+    margin-bottom: 15px;
+}
+
+#calendarPlanInput {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8ccff;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+#calendarPlanInput:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.2);
+}
+
+#savedCalendarPlan {
+    margin-top: 18px;
+}
+
+#savedCalendarPlan p {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 14px;
+    border-left: 4px solid #6c5ce7;
+    color: #444;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* MOBILE CALENDAR */
+
+@media (max-width: 600px) {
+    #calendar {
+        padding: 15px;
+    }
+
+    #calendarDate {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    #calendarPlanBox {
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    #calendarPlanInput {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    #calendarPlanBox button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    #savedCalendarPlan p {
+        padding: 14px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+}
+.app-logo {
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    object-fit: contain;
+    border-radius: 18px;
+    filter: drop-shadow(0 0 12px rgba(150, 100, 255, 0.4));
+}
+/* DARK MODE */
+
+html[data-theme="dark"] body {
+    background: #12121f !important;
+    color: #f5f5f5 !important;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] nav,
+html[data-theme="dark"] section,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .container,
+html[data-theme="dark"] .diary-card {
+    background: #222238 !important;
+    color: #f5f5f5 !important;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] p,
+html[data-theme="dark"] label {
+    color: #f5f5f5 !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background: #303047 !important;
+    color: white !important;
+    border: 1px solid #666 !important;
+}
+
+html[data-theme="dark"] button {
+    color: white;
+}
+
+#themeButton {
+    margin: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
